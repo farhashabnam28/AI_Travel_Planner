@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Travel Recommendations</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    color:white;
+    padding:40px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h1{
+    font-size:50px;
+    margin-bottom:10px;
+    color:#38bdf8;
+}
+
+.trip-info{
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:25px;
+    margin-bottom:35px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.trip-info h2{
+    margin-bottom:14px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-bottom:50px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:22px;
+}
+
+.card-content h3{
+    margin-bottom:12px;
+    color:#38bdf8;
+    font-size:26px;
+}
+
+.card-content p{
+    color:#d1d5db;
+    line-height:1.7;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:45px;
+    padding:15px 28px;
+    border-radius:14px;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#0284c7;
+    transform:scale(1.05);
+}
+
+.section-title{
+    text-align:center;
+    margin-top:70px;
+    margin-bottom:35px;
+}
+
+.section-title h1{
+    font-size:42px;
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE TITLE -->
+
+    <div class="title">
+
+        <h1>✈ Your Smart Travel Plan</h1>
+
+        <p>AI-generated destination recommendations</p>
+
+    </div>
+
+    <!-- TRIP INFO -->
+
+    <div class="trip-info">
+
+        <h2>📍 Destination: {{ destination }}</h2>
+
+        <h2>📅 Days: {{ days }}</h2>
+
+        <h2>💰 Budget: {{ budget }}</h2>
+
+        <h2>🌍 Travel Type: {{ travel_type }}</h2>
+
+        <h2>💸 Estimated Cost: ₹{{ budget_info["total_cost"] }}</h2>
+
+        <h2>🏷 Budget Category: {{ budget_info["budget_type"] }}</h2>
+
+        <h2>🌡 Temperature: {{ weather_info["temperature"] }} °C</h2>
+
+        <h2>☁ Weather: {{ weather_info["weather"] }}</h2>
+
+        <h2>💧 Humidity: {{ weather_info["humidity"] }}%</h2>
+
+    </div>
+
+    <!-- PLACE RECOMMENDATIONS -->
+
+    <div class="section-title">
+
+        <h1>📍 Recommended Places</h1>
+
+        <p>Top tourist attractions for your trip</p>
+
+    </div>
+
+    <div class="cards">
+
+        {% for place in recommendations %}
+
+        <div class="card">
+
+            <img src="{{ place['image_url'] }}">
+
+            <div class="card-content">
+
+                <h3>{{ place["Name"] }}</h3>
+
+                <p>
+
+                    <b>📍 City:</b>
+                    {{ place["City"] }}
+                    <br><br>
+
+                    <b>🏛 Type:</b>
+                    {{ place["Type"] }}
+                    <br><br>
+
+                    <b>⭐ Rating:</b>
+                    {{ place["Google review rating"] }}
+                    <br><br>
+
+                    <b>🌟 Significance:</b>
+                    {{ place["Significance"] }}
+                    <br><br>
+
+                    <b>🕒 Best Time:</b>
+                    {{ place["Best Time to visit"] }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- FOOD RECOMMENDATIONS -->
+
+    <div class="section-title">
+
+        <h1>🍕 Recommended Food Places</h1>
+
+        <p>Top restaurants and cafes</p>
+
+    </div>
+
+    <div class="cards">
+
+        {% for food in food_recommendations %}
+
+        <div class="card">
+
+            <img src="{{ food['image_url'] }}">
+
+            <div class="card-content">
+
+                <h3>{{ food["restaurant_name"] }}</h3>
+
+                <p>
+
+                    ⭐ Rating:
+                    {{ food["rating"] }}
+                    <br><br>
+
+                    💰 Average Price:
+                    ₹{{ food["average_price"] }}
+                    <br><br>
+
+                    🕒 Delivery Time:
+                    {{ food["average _delivery_time"] }} mins
+                    <br><br>
+
+                    📍 Location:
+                    {{ food["location"] }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- HOTEL RECOMMENDATIONS -->
+
+    <div class="section-title">
+
+        <h1>🏨 Recommended Hotels</h1>
+
+        <p>Best hotels for your destination</p>
+
+    </div>
+
+    <div class="cards">
+
+        {% for hotel in hotel_recommendations %}
+
+        <div class="card">
+
+            <img src="{{ hotel['image_url'] }}">
+
+            <div class="card-content">
+
+                <!-- DATASET 2 -->
+
+                {% if hotel["Hotel_Name"] is defined %}
+
+                <h3>{{ hotel["Hotel_Name"] }}</h3>
+
+                <p>
+
+                    ⭐ Rating:
+                    {{ hotel["Hotel_Rating"] }}
+                    <br><br>
+
+                    💰 Price:
+                    ₹{{ hotel["Hotel_Price"] }}
+                    <br><br>
+
+                    📍 City:
+                    {{ hotel["City"] }}
+                    <br><br>
+
+                    🏨 Feature:
+                    {{ hotel["Feature_1"] }}
+
+                </p>
+
+                {% else %}
+
+                <!-- DATASET 1 -->
+
+                <h3>{{ hotel["Hotel Name"] }}</h3>
+
+                <p>
+
+                    ⭐ Rating:
+                    {{ hotel["Rating"] }}
+                    <br><br>
+
+                    💰 Estimated Price:
+                    ₹{{ hotel["Estimated_Price"] }}
+                    <br><br>
+
+                    📍 Place:
+                    {{ hotel["Place"] }}
+                    <br><br>
+
+                    📝 Description:
+                    {{ hotel["description"] }}
+
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- BACK BUTTON -->
+
+    <a href="/" class="back-btn">
+
+        ← Plan Another Trip
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
